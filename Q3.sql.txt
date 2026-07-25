@@ -1,0 +1,43 @@
+SELECT 
+    cat AS issue_category,
+    ROUND(AVG(score), 2) AS average_score
+FROM tickets
+WHERE urg = 'High' AND stat = 'Closed'
+GROUP BY cat
+HAVING COUNT(*) > 2;
+
+WITH RegisteredClients AS (
+    SELECT ch, COUNT(cid) AS total_clients
+    FROM clients
+    GROUP BY ch
+),
+LogInteractions AS (
+    SELECT c.ch, COUNT(l.log_id) AS total_logs
+    FROM clients c
+    LEFT JOIN logs l ON c.cid = l.cid 
+         AND l.ltype = 'Add to Cart'
+    GROUP BY c.ch
+),
+RevenueGenerated AS (
+    SELECT c.ch, COALESCE(SUM(o.qty * o.price), 0) AS total_revenue
+    FROM clients c
+    LEFT JOIN orders o ON c.cid = o.cid
+    GROUP BY c.ch
+),
+SupportTicketsRaised AS (
+    SELECT c.ch, COUNT(t.tid) AS total_tickets
+    FROM clients c
+    LEFT JOIN tickets t ON c.cid = t.cid
+    GROUP BY c.ch
+)
+SELECT 
+    rc.ch AS preferred_channel,
+    rc.total_clients AS Total_Registered_Clients,
+    COALESCE(li.total_logs, 0) AS Total_Cart_Interactions,
+    COALESCE(rg.total_revenue, 0) AS Total_Revenue,
+    COALESCE(st.total_tickets, 0) AS Total_Support_Tickets
+FROM RegisteredClients rc
+LEFT JOIN LogInteractions li ON rc.ch = li.ch
+LEFT JOIN RevenueGenerated rg ON rc.ch = rg.ch
+LEFT JOIN SupportTicketsRaised st ON rc.ch = st.ch
+ORDER BY Total_Revenue DESC;
