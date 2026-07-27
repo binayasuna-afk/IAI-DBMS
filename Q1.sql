@@ -85,42 +85,42 @@ CREATE TABLE customer_reviews_complete (
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
 );
 
-LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/customers.csv'
+LOAD DATA INFILE 'C:/Users/DELL/IAI-DBMS/TAE-1/customers.csv'
 INTO TABLE customers
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS;
 
-LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/campaigns.csv'
+LOAD DATA INFILE 'C:/Users/DELL/IAI-DBMS/TAE-1/campaigns.csv'
 INTO TABLE campaigns
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS;
 
-LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/transactions.csv'
+LOAD DATA INFILE 'C:/Users/DELL/IAI-DBMS/TAE-1/transactions.csv'
 INTO TABLE transactions
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS;
 
-LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/interactions.csv'
+LOAD DATA INFILE 'C:/Users/DELL/IAI-DBMS/TAE-1/interactions.csv'
 INTO TABLE interactions
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS;
 
-LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/support_tickets.csv'
+LOAD DATA INFILE 'C:/Users/DELL/IAI-DBMS/TAE-1/support_tickets.csv'
 INTO TABLE support_tickets
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
 LINES TERMINATED BY '\n'
 IGNORE 1 ROWS;
 
-LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/customer_reviews_complete.csv'
+LOAD DATA INFILE 'C:/Users/DELL/IAI-DBMS/TAE-1/customer_reviews_complete.csv'
 INTO TABLE customer_reviews_complete
 FIELDS TERMINATED BY ','
 ENCLOSED BY '"'
