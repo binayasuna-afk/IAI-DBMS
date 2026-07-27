@@ -1,0 +1,46 @@
+-- ============================================================================
+-- File: Q2.sql
+-- Description: Solutions for Q2(a) and Q2(b)
+-- ============================================================================
+
+-- Q2(a) [Easy]: Basic Filtering & Ordering
+-- Retrieve full_name, email, city, and preferred_channel of customers in 
+-- 'California' or 'Texas' who registered after January 1st, 2023[cite: 1].
+SELECT 
+    full_name, 
+    email, 
+    city, 
+    preferred_channel
+FROM 
+    customers
+WHERE 
+    state IN ('California', 'Texas')
+    AND registration_date > '2023-01-01'
+ORDER BY 
+    full_name ASC;
+
+
+-- Q2(b) [Intermediate]: Multi-Table Aggregation with Conditional Filtering
+-- Identify high-value customers who have spent > $1,000 across >= 3 separate 
+-- transactions in the 'Online' store[cite: 1].
+SELECT 
+    c.customer_id,
+    c.full_name,
+    c.email,
+    ROUND(SUM(t.quantity * t.unit_price), 2) AS total_spent,
+    COUNT(t.transaction_id) AS total_transactions
+FROM 
+    customers c
+JOIN 
+    transactions t ON c.customer_id = t.customer_id
+WHERE 
+    t.store_location = 'Online'
+GROUP BY 
+    c.customer_id, 
+    c.full_name, 
+    c.email
+HAVING 
+    SUM(t.quantity * t.unit_price) > 1000
+    AND COUNT(t.transaction_id) >= 3
+ORDER BY 
+    total_spent DESC;
