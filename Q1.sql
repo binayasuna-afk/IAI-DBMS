@@ -69,7 +69,7 @@ CREATE TABLE support_tickets (
     customer_satisfaction_score DECIMAL(4,1),
     notes TEXT,
     FOREIGN KEY (customer_id) REFERENCES customers(customer_id)
-);
+);-
 
 CREATE TABLE customer_reviews_complete (
     review_id VARCHAR(50) PRIMARY KEY,
