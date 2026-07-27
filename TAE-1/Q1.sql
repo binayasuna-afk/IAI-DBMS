@@ -1,0 +1,2 @@
+-- Table Creation & Data Load Commands
+-- Note: Replace table definitions based on mysql_schema_specification.pdf if needed
