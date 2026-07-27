@@ -117,7 +117,7 @@ CREATE TABLE support_tickets (
 -- Change this path only if the repository location is different.
 
 LOAD DATA LOCAL INFILE
-'/workspaces/IAI-DBMS/TAE-1/dataset/customers.csv'
+'./dataset/customers.csv'
 INTO TABLE customers
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -139,7 +139,7 @@ IGNORE 1 ROWS
 );
 
 LOAD DATA LOCAL INFILE
-'/workspaces/IAI-DBMS/TAE-1/dataset/transactions.csv'
+'./dataset/transactions.csv'
 INTO TABLE transactions
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -159,7 +159,7 @@ IGNORE 1 ROWS
 );
 
 LOAD DATA LOCAL INFILE
-'/workspaces/IAI-DBMS/TAE-1/dataset/interactions.csv'
+'./dataset/interactions.csv'
 INTO TABLE interactions
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -177,7 +177,7 @@ IGNORE 1 ROWS
 );
 
 LOAD DATA LOCAL INFILE
-'/workspaces/IAI-DBMS/TAE-1/dataset/campaigns.csv'
+'./dataset/campaigns.csv'
 INTO TABLE campaigns
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -199,7 +199,7 @@ IGNORE 1 ROWS
 );
 
 LOAD DATA LOCAL INFILE
-'/workspaces/IAI-DBMS/TAE-1/dataset/customer_reviews_complete.csv'
+'./dataset/customer_reviews_complete.csv'
 INTO TABLE customer_reviews_complete
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
@@ -219,7 +219,7 @@ IGNORE 1 ROWS
 );
 
 LOAD DATA LOCAL INFILE
-'/workspaces/IAI-DBMS/TAE-1/dataset/support_tickets.csv'
+'./dataset/support_tickets.csv'
 INTO TABLE support_tickets
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
