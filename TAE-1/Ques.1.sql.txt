@@ -1,0 +1,93 @@
+-- 1. Create and select database
+CREATE DATABASE IF NOT EXISTS e_commerce_analytics;
+USE e_commerce_analytics;
+
+-- 2. Customers Table
+CREATE TABLE IF NOT EXISTS customers (
+    customer_id VARCHAR(50) PRIMARY KEY,
+    full_name VARCHAR(100),
+    age INT NULL,
+    gender VARCHAR(20),
+    email VARCHAR(100),
+    phone VARCHAR(50),
+    street_address VARCHAR(150),
+    city VARCHAR(50),
+    state VARCHAR(50),
+    zip_code VARCHAR(20) NULL,
+    registration_date DATE,
+    preferred_channel VARCHAR(20)
+);
+
+-- 3. Campaigns Table
+CREATE TABLE IF NOT EXISTS campaigns (
+    campaign_id VARCHAR(50) PRIMARY KEY,
+    campaign_name VARCHAR(100),
+    campaign_type VARCHAR(50),
+    start_date DATE,
+    end_date DATE,
+    target_segment VARCHAR(50),
+    budget DECIMAL(12, 2) NULL,
+    impressions INT NULL,
+    clicks INT NULL,
+    conversions INT NULL,
+    conversion_rate DECIMAL(6, 2) NULL,
+    roi DECIMAL(10, 2) NULL
+);
+
+-- 4. Transactions Table
+CREATE TABLE IF NOT EXISTS transactions (
+    transaction_id VARCHAR(50) PRIMARY KEY,
+    customer_id VARCHAR(50),
+    product_name VARCHAR(100),
+    product_category VARCHAR(50),
+    quantity INT NULL,
+    price DECIMAL(10, 2) NULL,
+    transaction_date DATETIME,
+    store_location VARCHAR(50),
+    payment_method VARCHAR(50),
+    discount_applied DECIMAL(5, 2) NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE
+);
+
+-- 5. Interactions Table
+CREATE TABLE IF NOT EXISTS interactions (
+    interaction_id VARCHAR(50) PRIMARY KEY,
+    customer_id VARCHAR(50),
+    channel VARCHAR(50),
+    interaction_type VARCHAR(50),
+    interaction_date DATETIME,
+    duration INT NULL,
+    page_or_product VARCHAR(100),
+    session_id VARCHAR(50),
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE
+);
+
+-- 6. Customer Reviews Table
+CREATE TABLE IF NOT EXISTS customer_reviews_complete (
+    review_id VARCHAR(50) PRIMARY KEY,
+    customer_id VARCHAR(50),
+    product_name VARCHAR(100),
+    product_category VARCHAR(50),
+    full_name VARCHAR(100),
+    transaction_date DATETIME,
+    review_date DATETIME,
+    rating INT NULL,
+    review_title VARCHAR(150),
+    review_text TEXT,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE
+);
+
+-- 7. Support Tickets Table
+CREATE TABLE IF NOT EXISTS support_tickets (
+    ticket_id VARCHAR(50) PRIMARY KEY,
+    customer_id VARCHAR(50),
+    issue_category VARCHAR(50),
+    priority VARCHAR(20),
+    submission_date DATETIME,
+    resolution_date DATETIME NULL,
+    resolution_status VARCHAR(30),
+    resolution_time_hours DECIMAL(8, 2) NULL,
+    customer_satisfaction_score INT NULL,
+    notes TEXT,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id) ON DELETE CASCADE
+);

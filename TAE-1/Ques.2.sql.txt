@@ -1,0 +1,69 @@
+-- 1. Load Customers
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/customers.csv'
+INTO TABLE customers
+FIELDS TERMINATED BY ',' ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES
+(customer_id, full_name, @age, gender, email, phone, street_address, city, state, @zip, registration_date, preferred_channel)
+SET 
+    age = NULLIF(@age, ''),
+    zip_code = NULLIF(@zip, '');
+
+-- 2. Load Campaigns
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/campaigns.csv'
+INTO TABLE campaigns
+FIELDS TERMINATED BY ',' ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES
+(campaign_id, campaign_name, campaign_type, start_date, end_date, target_segment, @budget, @impressions, @clicks, @conversions, @rate, @roi)
+SET 
+    budget = NULLIF(@budget, ''),
+    impressions = NULLIF(@impressions, ''),
+    clicks = NULLIF(@clicks, ''),
+    conversions = NULLIF(@conversions, ''),
+    conversion_rate = NULLIF(@rate, ''),
+    roi = NULLIF(@roi, '');
+
+-- 3. Load Transactions
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/transactions.csv'
+INTO TABLE transactions
+FIELDS TERMINATED BY ',' ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES
+(transaction_id, customer_id, product_name, product_category, @qty, @price, transaction_date, store_location, payment_method, @disc)
+SET 
+    quantity = NULLIF(@qty, ''),
+    price = NULLIF(@price, ''),
+    discount_applied = NULLIF(@disc, '');
+
+-- 4. Load Interactions
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/interactions.csv'
+INTO TABLE interactions
+FIELDS TERMINATED BY ',' ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES
+(interaction_id, customer_id, channel, interaction_type, interaction_date, @dur, page_or_product, session_id)
+SET 
+    duration = NULLIF(@dur, '');
+
+-- 5. Load Customer Reviews
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/customer_reviews_complete.csv'
+INTO TABLE customer_reviews_complete
+FIELDS TERMINATED BY ',' ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES
+(review_id, customer_id, product_name, product_category, full_name, transaction_date, review_date, @rating, review_title, review_text)
+SET 
+    rating = NULLIF(@rating, '');
+
+-- 6. Load Support Tickets
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/support_tickets.csv'
+INTO TABLE support_tickets
+FIELDS TERMINATED BY ',' ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 LINES
+(ticket_id, customer_id, issue_category, priority, submission_date, @res_date, resolution_status, @res_hrs, @csat, notes)
+SET 
+    resolution_date = NULLIF(@res_date, ''),
+    resolution_time_hours = NULLIF(@res_hrs, ''),
+    customer_satisfaction_score = NULLIF(@csat, '');
